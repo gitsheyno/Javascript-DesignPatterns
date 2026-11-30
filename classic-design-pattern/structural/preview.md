@@ -117,25 +117,48 @@ console.log(payment.pay(12.5)); // Paid 1250 cents
 app.js
 
 ```js
-class CsvUserService {
+const csvUserService = {
   getUsersCsv() {
     return "1,Ada\n2,Grace";
-  }
-}
+  },
+};
 
-class UserServiceAdapter {
-  constructor(csvService) {
-    this.csvService = csvService;
-  }
+const userServiceAdapter = {
+  csvService: csvUserService,
 
   getUsers() {
-    return this.csvService.getUsersCsv().split("\n").map((row) => {
-      const [id, name] = row.split(",");
-      return { id: Number(id), name };
-    });
-  }
-}
+    return this.csvService
+      .getUsersCsv()
+      .split("\n")
+      .map((row) => {
+        const [id, name] = row.split(",");
+        return { id: Number(id), name };
+      });
+  },
+};
 
-const users = new UserServiceAdapter(new CsvUserService());
-console.log(users.getUsers()); // [{ id: 1, name: "Ada" }, { id: 2, name: "Grace" }]
+console.log(userServiceAdapter.getUsers()); // [{ id: 1, name: "Ada" }, { id: 2, name: "Grace" }]
+```
+
+# Mixins
+
+- Problem to Solve: Share functionality between classes without using inheritance.
+- Solution: Create a class containing methods that can be used by other classes and apply it to multiple classes.
+- Use Cases:
+  - Integrating third-party libraries with diﬀerent interfaces into your application.
+  - Adapting legacy code to work with new systems or APIs.
+  - Converting data formats.
+
+**Mixins**
+
+app.js
+
+```js
+let sayHiMixin = {
+  sayHi() { alert(`Hello ${this.name}`); }
+};
+class User {
+  name
+}
+Object.assign(User.prototype, sayHiMixin);
 ```
