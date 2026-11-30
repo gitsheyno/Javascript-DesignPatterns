@@ -1,0 +1,79 @@
+**Definition**
+
+# Structural Design Patterns
+
+Solutions for composing classes and objects to form larger structures while keeping them flexible and efficient. They focus on simplifying relationships between entities to ensure system maintainability and scalability.
+
+# Decorator like higher order components in react
+
+- Problem to Solve: Add additional functionality to objects dynamically without modifying their structure.
+- Solution: Wrap an object with another object that adds the desired behavior.
+- Use Cases:
+  - Adding logging, validation, or caching to method calls.
+  - Extending user interface components with additional features.
+  - Wrapping API responses to format or process data before passing it on.
+
+**Decorator**
+
+app.js
+
+```js
+class Button {
+  render() {}
+}
+class DecoratedButton extends Button {
+  render() {
+    super.render();
+    // Decorating code
+  }
+}
+```
+
+**Adding logging, validation, or caching to method calls**
+
+app.js
+
+```js
+function withLoggingAndValidation(method) {
+  return function (amount) {
+    if (typeof amount !== "number" || amount < 0) {
+      throw new Error("Amount must be a non-negative number");
+    }
+
+    console.log(`Calling checkout with ${amount}`);
+    return method.call(this, amount);
+  };
+}
+
+class Cart {
+  checkout(amount) {
+    return `Charged $${amount}`;
+  }
+}
+
+Cart.prototype.checkout = withLoggingAndValidation(Cart.prototype.checkout);
+console.log(new Cart().checkout(25));
+```
+
+**Wrapping API responses to format or process data before passing it on**
+
+app.js
+
+```js
+function withFormattedResponse(fetchUser) {
+  return async function (...args) {
+    const response = await fetchUser(...args);
+    return {
+      id: response.user_id,
+      name: response.full_name.trim(),
+    };
+  };
+}
+
+async function fetchUserFromApi() {
+  return { user_id: 7, full_name: " Ada Lovelace " };
+}
+
+const getUser = withFormattedResponse(fetchUserFromApi);
+getUser().then(console.log); // { id: 7, name: "Ada Lovelace" }
+```
