@@ -155,10 +155,40 @@ app.js
 
 ```js
 let sayHiMixin = {
-  sayHi() { alert(`Hello ${this.name}`); }
+  sayHi() {
+    alert(`Hello ${this.name}`);
+  },
 };
 class User {
-  name
+  name;
 }
 Object.assign(User.prototype, sayHiMixin);
+```
+
+# Value Object
+
+- Problem to Solve: Represent a value that is immutable and distinct from other objects based on its properties rather than its identity.
+- Solution: Create a class where instances are considered equal if all their properties are equal and ensure the object is immutable.
+- Use Cases:
+  - Representing complex data types like money, coordinates, or dates.
+
+**Value Object**
+
+app.js
+
+```js
+class Money {
+  constructor(amount, currency) {
+    this.amount = amount;
+    this.currency = currency;
+    // Freeze the object to make it immutable
+    Object.freeze(this);
+  }
+
+  equals(other) {
+    return other instanceof Money &&
+      this.amount === other.amount &&
+      this.currency === other.currency;
+  }
+}
 ```
