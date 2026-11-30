@@ -77,3 +77,65 @@ async function fetchUserFromApi() {
 const getUser = withFormattedResponse(fetchUserFromApi);
 getUser().then(console.log); // { id: 7, name: "Ada Lovelace" }
 ```
+
+# Adapter
+
+- Problem to Solve: Allow incompatible interfaces to work together.
+- Solution: Create an adapter that translates one interface into another that a client expects.
+- Use Cases:
+  - Integrating third-party libraries with diﬀerent interfaces into your application.
+  - Adapting legacy code to work with new systems or APIs.
+  - Converting data formats.
+
+**Integrating a third-party payment library**
+
+app.js
+
+```js
+class ThirdPartyPaymentGateway {
+  makePayment(amountInCents) {
+    return `Paid ${amountInCents} cents`;
+  }
+}
+
+class PaymentAdapter {
+  constructor(gateway) {
+    this.gateway = gateway;
+  }
+
+  pay(amountInDollars) {
+    return this.gateway.makePayment(Math.round(amountInDollars * 100));
+  }
+}
+
+const payment = new PaymentAdapter(new ThirdPartyPaymentGateway());
+console.log(payment.pay(12.5)); // Paid 1250 cents
+```
+
+**Converting data formats**
+
+app.js
+
+```js
+class CsvUserService {
+  getUsersCsv() {
+    return "1,Ada\n2,Grace";
+  }
+}
+
+class UserServiceAdapter {
+  constructor(csvService) {
+    this.csvService = csvService;
+  }
+
+  getUsers() {
+    return this.csvService.getUsersCsv().split("\n").map((row) => {
+      const [id, name] = row.split(",");
+      return { id: Number(id), name };
+    });
+  }
+}
+
+const users = new UserServiceAdapter(new CsvUserService());
+console.log(users.getUsers()); // [{ id: 1, name: "Ada" }, { id: 2, name: "Grace" }]
+```
