@@ -70,7 +70,7 @@ class JSONDataProcessor extends DataProcessor {
 # Memento
 
 - Problem to Solve: Capture and externalize an object's internal state so that it can be restored later, without violating encapsulation.
-- Solution: Create anobject that stores the state of the original object and provide methods to save and restore the state.
+- Solution: Create an object that stores the state of the original object and provide methods to save and restore the state.
 - Use Cases:
   - Undo/Redo functionality
   - Saving a game or app session
